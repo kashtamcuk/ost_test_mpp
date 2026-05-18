@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Послуги | МПП «ТРЕЙД»</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="imges/logo-icon.png" alt="Логотип" class="logo-img">
+                <div class="logo-text">
+                    <span class="brand">МПП «ТРЕЙД»</span>
+                    <span class="slogan">НАДІЙНИЙ ПАРТНЕР У ЛОГІСТИЦІ</span>
+                </div>
+            </div>
+            <nav>
+                <a href="index.html">ГОЛОВНА</a>
+                <a href="services.html" class="active">ПОСЛУГИ</a>
+                <a href="prices.html">ПРАЙС</a>
+                <a href="about.html">ПРО КОМПАНІЮ</a>
+                <a href="contacts.html">КОНТАКТИ</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+380671234567" class="phone"><i class="fas fa-phone"></i> +38 (067) 123 45 67</a>
+                
+                <button class="btn-login" id="loginHeaderBtn" onclick="openLogin()">
+                    <i class="fas fa-user"></i> ВХІД
+                </button>
+                <button class="btn-logout" id="logoutBtn" onclick="handleLogout()" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> ВИХІД
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-hero">
+        <div class="container">
+            <h1>Наші логістичні рішення</h1>
+            <p>Професійне забезпечення регулярного вантажного сполучення між Україною та Італією</p>
+        </div>
+    </section>
+
+    <section class="services-list">
+        <div class="container">
+            
+            <div class="service-detail-card">
+                <div class="service-icon-box"><i class="fas fa-truck-moving"></i></div>
+                <div class="service-info">
+                    <h2>Внутрішні перевезення (Подача під завантаження)</h2>
+                    <p>Забезпечуємо швидкий підхід та подачу магістральних тентованих напівпричепів об'ємом 92 м³ у будь-який регіон України для подальшого експорту або внутрішнього розподілу вантажів.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Чітке дотримання тайм-слотів завантаження</li>
+                        <li><i class="fas fa-check"></i> Постійний GPS-моніторинг локації автомобіля</li>
+                        <li><i class="fas fa-check"></i> Обов'язкове страхування відповідальності перевізника (CMR страхування)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-detail-card reverse">
+                <div class="service-info">
+                    <h2>Регулярні рейси до Італії (FTL)</h2>
+                    <p>Спеціалізовані прямі перевезення повних вантажів (експорт/імпорт) власними тягачами екологічних класів Euro 5 та Euro 6. Ключові хаби доставки: Мілан, Турин, Верона, Рим, Болонья.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Досвідчені водії з багаторічним досвідом на італійських серпантинах та автострадах</li>
+                        <li><i class="fas fa-check"></i> Повний супровід та контроль митних документів (TIR Carnet, CMR, T1, EX-1)</li>
+                        <li><i class="fas fa-check"></i> Оптимальні логістичні коридори безпосередньо до отримувача в Італії</li>
+                    </ul>
+                </div>
+                <div class="service-icon-box"><i class="fas fa-globe-europe"></i></div>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="service-icon-box"><i class="fas fa-boxes"></i></div>
+                <div class="service-info">
+                    <h2>Збірні вантажі з Італії та України (LTL)</h2>
+                    <p>Вигідне рішення для перевезення невеликих партій товарів або палетних вантажів. Формуємо збірні лінії, що дозволяє клієнтам суттєво економити бюджет, сплачуючи виключно за фактично зайняте місце.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Консолідація та надійне пакування вантажів</li>
+                        <li><i class="fas fa-check"></i> Стабільний графік виїздів за затвердженим італійським маршрутом</li>
+                        <li><i class="fas fa-check"></i> Зменшення витрат на логістику малого та середнього бізнесу до 40%</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+            <h2>Авторизація</h2>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Ваш Email" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-submit-modal">УВІЙТИ В АКАУНТ</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 МПП «ТРЕЙД». Дипломний проєкт студента Мар'яна.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

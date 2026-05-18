@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МПП «ТРЕЙД» | Вантажні перевезення</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="imges/log-icon.png" alt="Логотип" class="logo-img">
+                <div class="logo-text">
+                    <span class="brand">МПП «ТРЕЙД»</span>
+                    <span class="slogan">НАДІЙНИЙ ПАРТНЕР У ЛОГІСТИЦІ</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="index.html" class="active">ГОЛОВНА</a>
+                <a href="services.html">ПОСЛУГИ</a>
+                <a href="prices.html">ПРАЙС</a>
+                <a href="about.html">ПРО КОМПАНІЮ</a>
+                <a href="contacts.html">КОНТАКТИ</a>
+            </nav>
+
+            <div class="header-right">
+                <a href="tel:+380671234567" class="phone"><i class="fas fa-phone"></i> +38 (067) 123 45 67</a>
+                
+                <button class="btn-login" id="loginHeaderBtn" onclick="openLogin()">
+                    <i class="fas fa-user"></i> ВХІД
+                </button>
+                <button class="btn-logout" id="logoutBtn" onclick="handleLogout()" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> ВИХІД
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <img src="images/truck.png" alt="Вантажівка" class="hero-bg-img">
+        <div class="hero-content">
+            <span class="label">МПП «ТРЕЙД»</span>
+            <h1>ВАНТАЖНІ ПЕРЕВЕЗЕННЯ<br>ПО УКРАЇНІ ТА ЄВРОПІ</h1>
+            <p>Швидко, надійно, вчасно. Доставка збірних та повних вантажів автомобільним транспортом. Пріоритетний напрямок — Італія.</p>
+            
+            <div class="hero-features">
+                <span><i class="fas fa-check-circle"></i> НАДІЙНІСТЬ</span>
+                <span><i class="fas fa-clock"></i> ШВИДКІСТЬ</span>
+                <span><i class="fas fa-map-marker-alt"></i> ГЕОГРАФІЯ</span>
+            </div>
+
+            <div class="hero-btns">
+                <a href="services.html" class="btn-orange">НАШІ ПОСЛУГИ <i class="fas fa-chevron-right"></i></a>
+                <a href="#calc" class="btn-outline">РОЗРАХУВАТИ ВАРТІСТЬ <i class="fas fa-calculator"></i></a>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <i class="fas fa-truck"></i>
+                <div><strong>8 одиниць</strong><br>СУЧАСНИЙ АВТОПАРК</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-history"></i>
+                <div><strong>28 РОКІВ</strong><br>БЕЗДОГАННОГО ДОСВІДУ</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-headset"></i>
+                <div><strong>24/7</strong><br>ПІДТРИМКА КЛІЄНТІВ</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="services-header">
+            <h2>Наші послуги</h2>
+            <p>Ми пропонуємо повний спектр логістичних послуг для бізнесу.</p>
+            <a href="services.html" class="btn-blue-link">ВСІ ПОСЛУГИ <i class="fas fa-chevron-right"></i></a>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-truck-moving"></i>
+                <h3>Міжнародні перевезення</h3>
+                <p>Доставка вантажів по Україні та Європі (Італія)</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-warehouse"></i>
+                <h3>Збірні вантажі</h3>
+                <p>Економічне перевезення невеликих вантажів (LTL)</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-stopwatch"></i>
+                <h3>Експрес-доставка</h3>
+                <p>Термінова доставка від дверей до дверей</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Логістичні рішення</h3>
+                <p>Індивідуальні рішення під ваш бізнес та ліцензійні ADR вантажі</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="calculator-section" id="calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Онлайн-калькулятор перевезення</h2>
+                <p>Розрахуйте орієнтовну вартість доставки за лічені секунди та випишіть рахунок</p>
+            </div>
+            
+            <form id="logistics-calc" onsubmit="event.preventDefault();">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <div class="input-field" style="margin-bottom: 15px;">
+                            <label for="route-type" style="display:block; font-weight:bold; margin-bottom:5px;">Напрямок рейсу</label>
+                            <select id="route-type" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
+                                <option value="ukraine">Внутрішні перевезення (по Україні)</option>
+                                <option value="europe">Міжнародні рейси (Україна — Італія / ЄС)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field" style="margin-bottom: 15px;">
+                            <label for="eco-standard" style="display:block; font-weight:bold; margin-bottom:5px;">Екологічний клас автомобіля</label>
+                            <select id="eco-standard" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
+                                <option value="euro6">Euro 6 (Магістральні тягачі DAF / Volvo)</option>
+                                <option value="euro5">Euro 5 (Вантажні автомобілі Renault)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field" style="margin-bottom: 15px;">
+                            <label for="distance">Відстань (км)</label>
+                            <input type="number" id="distance" placeholder="Наприклад: 500" min="1" required>
+                        </div>
+
+                        <div class="input-field" style="margin-bottom: 20px;">
+                            <label for="weight">Вага вантажу (тонни)</label>
+                            <input type="number" id="weight" placeholder="Наприклад: 5" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="calc-result" style="display: flex; flex-direction: column; justify-content: center;">
+                        <h3>Попередня вартість:</h3>
+                        <div class="price-display" style="margin: 15px 0;"><span id="total-price">0</span> грн</div>
+                        
+                        <p id="discount-info" style="color: #28a745; font-weight: bold; display: none; margin-bottom: 15px; font-size: 14px;">
+                            <i class="fas fa-percentage"></i> Активовано знижку клієнта 10%!
+                        </p>
+                        
+                        <button type="button" onclick="generateInvoice()" class="btn-orange" style="width: 100%; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; border-radius: 4px; margin-bottom: 10px;">
+                            <i class="fas fa-file-invoice"></i> СФОРМУВАТИ РАХУНОК (PDF)
+                        </button>
+                        
+                        <p class="calc-note" style="margin-top: 5px;">*Розрахунок базується на тарифах підприємства в системі CMS</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <div class="modal-icon"><i class="fas fa-user-lock"></i></div>
+            <h2>Авторизація</h2>
+            <p>Увійдіть, щоб отримати персональну знижку</p>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Ваш Email" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-submit-modal">УВІЙТИ В АКАУНТ</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 МПП «ТРЕЙД». Всі права захищені.</p>
+            <p>Дипломний проєкт студента Мар'яна</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/calc.js"></script>
+</body>
+</html>
